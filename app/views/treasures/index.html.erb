@@ -1,0 +1,24 @@
+<div class="gem_room">
+  <p class="discover_character">Discover Treasures</p>
+
+  <%= turbo_frame_tag "treasure_room",
+        data: { controller: "shutter" } do %>
+    <div class="red_character">すべての Joker がチェックされたときに鍵が解錠できます</div>
+
+    <%= form_with scope: :joker_check do |form| %>
+      <div class="joker_list">
+        <% @customers.each_with_index do |customer, idx| %>
+          <p>
+            <%= customer.name %>
+            <%= form.check_box customer.id %>
+          </p>
+        <% end %>
+      </div>
+      <div class="treasure_entry">
+        <%= image_tag "Rock.png" %><br />
+        <%= form.submit "解錠", class: "lock" %>
+      </div>
+    <% end %>
+  <% end %>
+</div>
+

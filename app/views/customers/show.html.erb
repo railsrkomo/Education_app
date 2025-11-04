@@ -1,0 +1,67 @@
+<%# 通知メッセージ %>
+<% if notice.present? %>
+  <div class="mb-4 p-3 bg-green-100 text-green-800 rounded shadow">
+    <%= notice %>
+  </div>
+<% end %>
+
+<div class="max-w-3xl mx-auto bg-white shadow-lg rounded-lg p-6 space-y-6">
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <h2 class="text-sm font-semibold text-gray-500"><%= Customer.human_attribute_name(:name) %></h2>
+      <p class="text-lg font-medium text-gray-800"><%= @customer.name %></p>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold text-gray-500"><%= Customer.human_attribute_name(:e_mail) %></h2>
+      <p class="text-lg font-medium text-gray-800"><%= @customer.e_mail %></p>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold text-gray-500"><%= Customer.human_attribute_name(:team) %></h2>
+      <p class="text-lg font-medium text-gray-800"><%= @customer.team %></p>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold text-gray-500"><%= Customer.human_attribute_name(:gender) %></h2>
+      <p class="text-lg font-medium text-gray-800"><%= @customer.gender %></p>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold text-gray-500"><%= Customer.human_attribute_name(:birthday) %></h2>
+      <p class="text-lg font-medium text-gray-800"><%= @customer.birthday %></p>
+    </div>
+  </div>
+
+  <div class="flex justify-center">
+    <% if @customer.joker == true && @customer.team == current_user.team %>
+      <%= image_tag "joker.png", class: "w-32 h-32 object-cover rounded-full shadow" %>
+    <% elsif @customer.person_image.present? %>
+      <%= image_tag "academy_content/users/#{@customer.person_image}", class: "w-32 h-32 object-cover rounded-full shadow" %>
+    <% else %>
+      <%= image_tag "person.png", class: "w-32 h-32 object-cover rounded-full shadow" %>
+    <% end %>
+  </div>
+
+  <div>
+    <h2 class="text-sm font-semibold text-gray-500"><%= Customer.human_attribute_name(:introduce) %></h2>
+    <p class="text-gray-700 whitespace-pre-line"><%= @customer.introduce %></p>
+  </div>
+
+  <div>
+    <h2 class="text-sm font-semibold text-gray-500"><%= Customer.human_attribute_name(:hobby) %></h2>
+    <p class="text-gray-700 whitespace-pre-line"><%= @customer.hobby %></p>
+  </div>
+
+  <div class="flex justify-between items-center pt-4 border-t">
+    <div class="space-x-4">
+      <%= link_to t('button.edit'), edit_customer_path(@customer), class: "text-blue-600 hover:underline" %>
+      <%= link_to t('button.back'), customers_path, class: "text-gray-600 hover:underline" %>
+    </div>
+
+    <% if current_user.admin == true %>
+      <%= image_tag "Rock.png", class: "w-8 h-8" %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<p id="notice"><%= notice %></p>
+
+<div class="login">
+  <%= form_with(scope: :certification, url: certifications_path) do |f| %>
+    <div>
+      <%= f.label :e_mail %>
+      <%= f.email_field :e_mail, class: "input_box" %><br><br>
+
+      <%= f.label :password %>
+      <%= f.password_field :password, class: "input_box" %>
+    </div><br>
+
+    <%= f.submit "Login", class: "act_button" %>
+  <% end %>
+</div>

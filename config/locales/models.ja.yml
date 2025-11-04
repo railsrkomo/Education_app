@@ -1,0 +1,18 @@
+ja:
+  activerecord:
+  models:
+    customer: 顧客
+  attributes:
+    created_at: 作成日時
+    updated_at: 更新日時
+    name: 名前
+    e_mail: ユーザー名（メールアドレス形式）
+    team: チーム
+    introduce: 自己紹介
+    hobby: 趣味・興味
+    birthday: 誕生日
+    gender: 性別
+    person_image: イメージ選択（下記からファイル名選択し入力する）
+    joker: ジョーカー(joker)
+    password: パスワード
+    password_confirmation: 確認パスワード

@@ -1,0 +1,50 @@
+# コンテナを作成するアプリケーション名
+service: security_vulnerability_kamal_sqlite3
+
+# Docker イメージ名（Docker Hub 上に登録される名前）
+image: komochi/security_vulnerability_kamal_sqlite3
+
+# デプロイ先サーバー（Web サーバーの IP アドレスを指定）
+servers:
+  web:
+    - 18.181.19.139
+
+# Docker Hub のレジストリ認証情報
+registry:
+  username: komochi
+  password:
+    - KAMAL_REGISTRY_PASSWORD  # .kamal/secrets または環境変数で設定
+
+# コンテナ内に注入する環境変数の設定
+env:
+  # 機密情報（.kamal/secrets から読み込む）
+  secret:
+    - RAILS_MASTER_KEY
+
+  # クリアテキストで渡してよい環境変数
+  clear:
+    SOLID_QUEUE_IN_PUMA: true
+
+# よく使う Kamal コマンドのエイリアス（ショートカット）
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"   # Rails コンソールを起動
+  shell: app exec --interactive --reuse "bash"                   # コンテナ内で bash シェルを開く
+  logs: app logs -f                                              # ログをリアルタイムで確認
+  dbc: app exec --interactive --reuse "bin/rails dbconsole"      # Rails DB コンソールを起動
+
+# データ永続化ボリューム（例: Active Storage 用）
+volumes:
+  - "security_vulnerability_kamal_sqlite3_storage:/rails/storage"
+
+# Rails のアセット（CSS/JS）を公開するパス
+asset_path: /rails/public/assets
+
+# イメージビルダーの設定（CPU アーキテクチャ指定）
+builder:
+  arch: amd64
+
+# SSH 接続情報（Kamal がサーバーへ接続する際に使用）
+ssh:
+  user: ec2-user
+  keys:
+    - ~/.ssh/for_educate.pem

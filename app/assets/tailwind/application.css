@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* ========== base: タグに直接当てる ========== */
+@layer base {
+  html { @apply relative min-h-full; }
+
+  /* scaffolds */
+  body { @apply bg-white text-[#333] m-[33px]; }
+
+  body, p, ol, ul, td {
+    @apply leading-[18px] text-[13px];
+    font-family: verdana, arial, helvetica, sans-serif;
+  }
+
+  pre { @apply bg-[#eee] p-[10px] text-[11px]; }
+  th  { @apply pb-[5px]; }
+  td  { @apply pt-0 pr-[5px] pb-[7px] pl-[5px]; }
+
+  div.field, div.actions { @apply mb-[10px]; }
+  label { @apply block; }
+}
+
+/* ========== keyframes ========== */
+@keyframes shutter-up {
+  from { transform: translateY(0%); }
+  to   { transform: translateY(-100%); }
+}
+
+/* ========== components: クラスに当てる ========== */
+@layer components {
+  /* 汎用 */
+  .input_box { @apply bg-white shadow-md; }
+  .act_button { @apply bg-sky-500/75 p-2 text-white; }
+  .call_link  { @apply bg-blue-500/75 p-1 text-white; }
+  .del_link   { @apply bg-red-500/75  p-1 text-white; }
+  .lock { @apply text-lg bg-red-800 hover:bg-red-700 text-gray-500 font-bold py-1 px-3 rounded; }
+
+  .joker_list   { @apply bg-gray-800 p-6 rounded-lg shadow-lg w-full lg:w-1/2; }
+  .gem_room     { @apply min-h-screen bg-black text-white px-6 py-10; }
+  .discover_character { @apply text-yellow-500 text-lg font-bold; }
+  .red_character      { @apply text-red-500    text-lg font-bold; }
+
+  /* treasure */
+  .joker_check_box { @apply float-left w-1/2 bg-neutral-700 text-white mt-[30px] ml-[40px] px-[10px] py-[10px] pl-[20px]; }
+  .treasure_menu   { @apply text-[rgb(178,164,108)] font-bold; }
+  .treasure_image  { @apply mt-[50px] ml-[10%] border-[1em] border-solid border-[rgb(70,75,75)] bg-[rgb(70,75,75)] w-[800px]; }
+  .treasure_image img { @apply w-[800px]; }
+  .treasure_entry { @apply mr-[30%] float-right text-center; }
+  .treasure_entry img { @apply w-[100px]; }
+  .room { @apply p-[30px] bg-[rgb(230,189,77)] border-solid border-[1em] border-black bg-[url('gold_room.jpg')]; }
+
+  /* ヘッダー */
+  header { @apply bg-[rgb(44,38,130)] h-[100px]; }
+  header .header_title { @apply pt-[20px] pr-[20px] pl-[20px] text-2xl text-[aliceblue]; }
+  header .header_menu,
+  header .main_menu,
+  header .left_menu,
+  header .right_menu { @apply inline-flex; }
+  header .header_menu { @apply mt-[20px] w-full; }
+  header .left_menu   { @apply float-left  w-[60%]; }
+  header .right_menu  { @apply float-right w-[40%]; }
+  header li { @apply list-none mr-[10px]; }
+  header li a { @apply text-[rgb(231,223,223)] no-underline; }
+
+  /* レイアウト */
+  .container { @apply clear-both mb-[60px]; }
+  .login {
+    @apply mt-[100px] p-[20px] bg-[rgb(225,204,171)] mx-auto w-1/4 text-center
+           rounded-[10%] border-[3px] border-[rgb(148,135,35)] border-solid
+           shadow-[0_0_4px_darkgray] text-lg;
+  }
+  .customer {
+    @apply mt-[30px] p-[20px] bg-[rgb(209,220,241)] mx-auto w-1/2 text-center
+           rounded-[5%] border-[3px] border-[rgb(244,244,240)] border-solid
+           shadow-[0_0_4px_darkgray] text-lg;
+  }
+  .my_page  { @apply mt-[30px] mx-auto w-[60%] bg-[rgb(252,239,249)] p-[70px]; }
+  .main_page{ @apply mt-[10px]  mx-auto w-[95%] bg-[rgb(240,251,230)] pt-[20px] pr-[30px] pb-0 pl-[30px]; }
+  .top_image{ @apply w-[60%]; }
+
+  /* シャッター演出 */
+  .shutter-host    { @apply relative overflow-hidden; }
+  .shutter-overlay { @apply absolute inset-0 bg-[#111] translate-y-0 animate-[shutter-up_800ms_ease-out_forwards]; }
+
+  /* customers */
+  .genders         { @apply inline-flex; }
+  .image_default   { @apply w-[200px]; }
+  .image_index     { @apply w-[30px]; }
+  .same_team       { @apply text-[rgb(234,233,238)]; }
+  .same_team span  { @apply p-[3px] bg-[rgb(34,177,177)]; }
+  .max_length      { @apply w-[60%] m-0 p-0; }
+  .description     { @apply w-[300px] h-[50px]; }
+  .introduce       { @apply truncate max-w-[400px]; }
+  .thumbnail_default { @apply w-[20px]; }
+  .thumbnail_list    { @apply inline-block text-[0.625rem]; } /* xx-small ≒ 10px */
+
+  /* エラーメッセージ */
+  #error_explanation { @apply border border-red-600 mb-[5px] bg-[#fdfdfd]; }
+  #error_explanation li { @apply text-red-600 text-[14px] font-bold; }
+  #error_explanation h2 { @apply text-center font-bold pt-[5px] pr-[5px] pb-[3px] pl-[10px] text-[16px] text-[rgb(101,101,101)]; }
+  .field_with_errors { @apply bg-[rgb(255,254,254)] text-[rgb(245,72,3)] inline; }
+  .field_with_errors ul { text-decoration: none; } /* 必要なら残す */
+  #notice { @apply text-green-600; }
+}
