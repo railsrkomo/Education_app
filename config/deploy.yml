@@ -4,7 +4,7 @@ image: komochi/security_vulnerability_kamal_pg
 
 servers:
   web:
-    - 57.183.11.38
+    - 3.114.7.14
 
 registry:
   username: komochi
@@ -27,7 +27,7 @@ env:
 accessories:
   db:
     image: postgres:16
-    host: 57.183.11.38
+    host: 3.114.7.14
     env:
       secret:
         - POSTGRES_PASSWORD
